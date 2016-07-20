@@ -1,11 +1,11 @@
 # In this chapter...
-1.[Another way of thinking](#another-way-of-thinking)
-2.[So who's the boss?](#so-whos-the-boss)
-3.[Agile in the Core](#agile-in-the-core)
-4.[Down to the technical stuff](#down-to-the-technical-stuff)
-5.[Your first MVPathwya ViewModel](#your-first-mvpathway-viewmodel)
-6.[ICommand you to do stuff](#icommand-you-to-do-stuff)
-7.[Merely scratching the surface](#merely-scratching-the-surface)
+1. [Another way of thinking](#another-way-of-thinking)
+2. [So who's the boss?](#so-whos-the-boss)
+3. [Agile in the Core](#agile-in-the-core)
+4. [Down to the technical stuff](#down-to-the-technical-stuff)
+5. [Your first MVPathwya ViewModel](#your-first-mvpathway-viewmodel)
+6. [ICommand you to do stuff](#icommand-you-to-do-stuff)
+7. [Merely scratching the surface](#merely-scratching-the-surface)
 
 ### Another way of thinking
 
