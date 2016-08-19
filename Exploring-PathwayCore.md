@@ -1,5 +1,11 @@
 # In this chapter...
-
+1. [Diving into the framework's Core](#diving-into-the-frameworks-core)
+2. [Anatomy of App.cs](#anatomy-of-appcs)
+3. [Services and service contracts](#services-and-service-contracts)
+4. [Dependency Injection](#dependency-injection)
+5. [Registering services](#registering-services)
+6. [Registering ViewModels for Pages](#registering-viewmodels-for-pages)
+7. [Merely scratching the surface](#merely-scratching-the-surface)
 
 
 ### Diving into the framework's Core
