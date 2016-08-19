@@ -11,7 +11,7 @@ PathwayCore is the main way you interact with MVPathway. At its core (pun intend
 The starting point of your app is, of course, App.cs. This crucial class describes your starting point for your app, as well as exposes its main lifecycle events. When using MVPathway, we will also use it to setup the framework. There are 3 main things we must do :
 
 * Register our services
-* Register our VMs to their Views
+* Register our VMs to their Pages
 * Registering a presenter
 
 I like translating these into 3 respective methods, for code cleanness' sake. All 3 will be called from the constructor. So, ultimately, your App.cs should look like this:
@@ -22,7 +22,7 @@ public class App
     public App()
     {
         registerServices();
-        registerViewModelsForViews();
+        registerViewModelsForPages();
         registerPresenter();
     }
     
@@ -30,7 +30,7 @@ public class App
     {
     }
 
-    private void registerViewModelsForViews()
+    private void registerViewModelsForPages()
     {
     }
 
@@ -95,7 +95,7 @@ Now that I have my IAccountService implemented, I can consume it. Let's say we w
 
 ### Dependency Injection
 
-Dependency Injection is a design pattern, an implementation of the Inversion of Control architectural phillosophy. What DI allows us to do is **automatically inject dependencies in their dependants**. Instead of manually creating an instance of an implementation of IAccountService (i.e. new-ing up a SimpleAccountService instance), we can just specify **we depend on** an IAccountService implementation and just let MVPathway automatically provide one for us. MVPathway can do this with the use of what is called a **DI container** inside which both the dependency and the dependant have to be registered.
+Dependency Injection is a design pattern, an implementation of the Inversion of Control architectural phillosophy. What DI allows us to do is **automatically inject dependencies into their dependants**. Instead of manually creating an instance of an implementation of IAccountService (i.e. new-ing up a SimpleAccountService instance), we can just specify **we depend on** an IAccountService implementation and just let MVPathway automatically provide one for us. MVPathway can do this with the use of what is called a **DI container** inside which both the dependency and the dependant have to be registered.
 
 MVPathway comes with an integrated DI container. All you have to do is just register your stuff into it.
 
@@ -115,7 +115,7 @@ public class GreetingViewModel : BaseViewModel
 }
 ```
 
-Let's think about what we are doing here for a bit. We are injecting an instance of an implementation of IAccountService into our VM by using a parameter in its constructor. **That is how DI is always done, through constructor injection.** We are also caching it for later use into our mAccountService member. Finally, we are building the greeting as a property by using information provided by our IAccountService instance, property to which we will probably bind from a View.
+Let's think about what we are doing here for a bit. We are injecting an instance of an implementation of IAccountService into our VM by using a parameter in its constructor. **That is how DI is always done, through constructor injection.** We are also caching it for later use into our mAccountService member. Finally, we are building the greeting as a property by using information provided by our IAccountService instance, property to which we will probably bind from a Page.
 
 So far so good, but this will not work yet. We will first have to register our IAccountService into MVPathway's DI container. MVPathway can't just know what implementation of it to inject into our VM - we only have one, SimpleAccountService, but you could have multiple! That's why you have to specify which one to use throughout your app's dependency graph. Here's where PathwayCore comes in.
 
@@ -132,19 +132,19 @@ private void registerServices()
 
 Boom! It's that simple! Your service is now registered into the DI container. However, our app will still not work. Remember, I've said earlier that **both the dependency and the dependant must be registered** - we have only registered the dependency for now (IAccountService), so what about GreetingsViewModel? It implements no interface, so how can we possibly register it?
 
-### Registering ViewModels for Views
+### Registering ViewModels for Pages
 
-So far, we have been living into this fantasy world where we could just say we can bind a VM's property to a View's property. But for that to happen, there has to be a link between the View and ViewModel. Each View can have one VM associated to it, acting as its **Binding Contexxt**. A view's binding context is the object acting as its view bindings' source.
+So far, we have been living into this fantasy world where we could just say we can bind a Page's (or one of its childrens') property to a VM's property. But for that to happen, there has to be a link between the Page and ViewModel. Each Page can have one VM associated to it, acting as its **Binding Contexxt**. A Page's binding context is the object acting as the Page bindings' source.
 
 Once again, MVPathway jumps to our rescue :
 
 ```csharp
-private void registerViewModelsForViews()
+private void registerViewModelsForPages()
 {
-    PathwayCore.RegisterView<GreetingsViewModel,GreetingsPage>();
+    PathwayCore.RegisterPage<GreetingsViewModel,GreetingsPage>();
 }
 ```
 
-Now the link between the View and VM has been created and all bindings will automagically work. But there's one more bonus : **This method also registers the VM inside MVPathway's DI container!** So the moral here is : if you want to add your VMs to your dependency graph, you will have to register them for an associated page.
+Now the link between the Page and VM has been created and all bindings will automagically work. But there's one more bonus : **This method also registers the VM inside MVPathway's DI container!** So the moral here is : if you want to add your VMs to your dependency graph, you will have to register them for an associated page.
 
 -- TO BE CONTINUED
