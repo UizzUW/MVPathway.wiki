@@ -104,6 +104,14 @@ public class RegisterViewModel : BaseViewModel
     }
 
     #endregion
+    ...
+    #region Private methods
+
+    private void onRegister()
+    {
+    }
+
+    #endregion
 }
 ```
 
